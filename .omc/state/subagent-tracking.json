@@ -1,0 +1,35 @@
+{
+  "agents": [
+    {
+      "agent_id": "a986200e19104aa61",
+      "agent_type": "Explore",
+      "started_at": "2026-03-15T15:25:49.464Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-03-15T15:26:28.846Z",
+      "duration_ms": 39382
+    },
+    {
+      "agent_id": "a4366c091b2fcccdc",
+      "agent_type": "Explore",
+      "started_at": "2026-03-15T15:25:52.188Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-03-15T15:26:30.511Z",
+      "duration_ms": 38323
+    },
+    {
+      "agent_id": "aa5c4843bbe610cc0",
+      "agent_type": "Plan",
+      "started_at": "2026-03-15T15:27:04.618Z",
+      "parent_mode": "none",
+      "status": "completed",
+      "completed_at": "2026-03-15T15:29:23.887Z",
+      "duration_ms": 139269
+    }
+  ],
+  "total_spawned": 3,
+  "total_completed": 3,
+  "total_failed": 0,
+  "last_updated": "2026-03-15T15:29:23.887Z"
+}
