@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { ScheduleItem } from "@/lib/types";
+import { Check, ClipboardList } from "lucide-react";
 
 interface CopyButtonProps {
   items: ScheduleItem[];
@@ -12,10 +13,10 @@ export default function CopyButton({ items }: CopyButtonProps) {
 
   const handleCopy = useCallback(async () => {
     const text = items
-      .map((item) => `${item.emoji} ${item.time}-${item.endTime} ${item.task} (${item.duration}분)`)
+      .map((item) => `${item.time}~${item.endTime}  ${item.task}`)
       .join("\n");
 
-    const fullText = `📅 오늘의 스케줄\n\n${text}`;
+    const fullText = `오늘의 스케줄\n\n${text}\n\n툭으로 만들었어 — tuk.day`;
 
     try {
       if (navigator.clipboard) {
@@ -44,21 +45,17 @@ export default function CopyButton({ items }: CopyButtonProps) {
       onClick={handleCopy}
       className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5
                  text-sm text-gray-500 transition-all duration-200
-                 hover:border-gray-300 hover:text-gray-700
-                 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:text-gray-300"
+                 hover:border-amber-300 hover:text-amber-600
+                 dark:border-gray-700 dark:text-gray-400 dark:hover:border-amber-600 dark:hover:text-amber-400"
     >
       {copied ? (
         <>
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-          </svg>
+          <Check className="h-4 w-4" />
           복사됨!
         </>
       ) : (
         <>
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9.75a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
-          </svg>
+          <ClipboardList className="h-4 w-4" />
           텍스트 복사
         </>
       )}

@@ -14,13 +14,13 @@ export interface ScheduleItem {
   endTime: string;
   task: string;
   category: Category;
-  emoji: string;
   duration: number;
 }
 
 export interface ScheduleSummary {
   totalMinutes: number;
   freeMinutes: number;
+  oneLiner?: string;
 }
 
 export interface ScheduleResponse {
@@ -31,6 +31,43 @@ export interface ScheduleResponse {
 export interface ApiError {
   error: string;
   code: string;
+}
+
+export interface UserSettings {
+  dayStartHour: number;
+  dayEndHour: number;
+}
+
+export const DEFAULT_SETTINGS: UserSettings = {
+  dayStartHour: 9,
+  dayEndHour: 18,
+};
+
+export interface PinnedItem {
+  id: string;
+  title: string;
+  days: number[]; // 0=일, 1=월, ..., 6=토
+  time: string; // "HH:MM"
+  duration?: number; // 분 단위
+  category: Category;
+  description: string;
+}
+
+export interface DeferredItem {
+  id: string;
+  task: string;
+  category: Category;
+  duration: number;
+  originalDate: string; // YYYY-MM-DD
+  deferredAt: number;
+}
+
+export interface ArchivedItem {
+  id: string;
+  task: string;
+  category: Category;
+  duration: number;
+  archivedAt: number;
 }
 
 export const CATEGORY_COLORS: Record<Category, { bg: string; border: string; text: string }> = {
